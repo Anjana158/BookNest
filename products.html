@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | BookNest</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+
+    <style>
+        body{
+            overflow-x: hidden;
+            font-family:'Times New Roman', Times, serif;
+        }
+        .navbar{
+          position: sticky;
+          top: 0;           
+          z-index: 1000;
+        }
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff6b6b;
+            text-decoration: none;
+        }
+        .navbar-brand:hover {
+            color: #ff6b6b;
+        }
+        .navbar-brand span {
+            color: #4ecdc4;
+        }
+        .nav-item {
+            margin: 0 15px;
+            font-weight: 700;
+        }
+        .nav-item li {
+            text-decoration: none;
+            color: #292f36;
+            transition: color 0.3s;
+        }
+        .nav-item a {
+            text-decoration: none;
+            color: #292f36;
+            padding: 8px 15px;
+            display: block;
+            transition: color 0.3s ease;
+            font-size: large;
+        }
+        .nav-item a:hover {
+            color: #ff6b6b;
+        }
+        .dropdown-item:hover {
+            background-color: #4ecdc4;
+            color: #fff;
+        }
+        .dropdown-menu .dropdown-item:hover,
+        .dropdown-menu .dropdown-item:focus,
+        .dropdown-menu .dropdown-item.active {
+            background-color: #4ecdc4;
+            color: #fff;
+            font-weight: 700;
+        }
+        .nav-item .nav-btn{
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;   
+            font-size: 15px;
+            text-decoration: none;
+            margin-right: 10px;
+            transition: 0.3s;
+            display: inline-block;         
+        }
+        .login-btn, .signup-btn{
+            background-color: #4ecdc4;
+            border: 2px solid #4ecdc4;            
+        }
+        .signup-btn:hover, .login-btn:hover{
+            background-color: white;
+            color: #4ecdc4;
+            border: 2px solid #4ecdc4;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        footer {
+            background-color:#292f36;
+            color: white;
+            padding: 80px 0 20px;
+            position: relative;
+            margin-top: auto;
+        }
+        .footer-content{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-column h3{
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #4ecdc4; 
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .footer-column p{
+            margin-bottom: 20px;
+            color: white;
+        }
+        .footer-column ul{
+            list-style: none;
+        }
+        .footer-column ul li{
+            margin-bottom: 10px;
+        }
+        .footer-column ul li a{
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .footer-column ul li a i {
+            margin-right: 10px;
+            color: #ff6b6b;
+            font-size: 14px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #ff6b6b;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 50%;
+        }        
+        .social-links a:hover {
+            background-color: #ff6b6b;
+        }        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 14px;
+        }
+        .book-card {
+          min-width: 15rem;
+          border: 1px solid lightgray;
+          border-radius: 10px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+          transition: transform 0.3s ease;
+          background: white;
+          flex-shrink: 0;
+        }
+        .book-card:hover {
+          transform: translateY(-5px);
+        }
+        .book-card img {
+          cursor: pointer;
+          height: 220px;
+          object-fit: contain;
+        }
+        .card-body {
+          text-align: center;
+        }
+        .price {
+          margin-top: 10px;
+        }
+        .price .old-price {
+          text-decoration: line-through;
+          color: gray;
+          margin-right: 10px;
+          font-size: 14px;
+        }
+        .price .new-price {
+          color: #ff6b6b;
+          font-weight: bold;
+          font-size: 16px;
+        }
+        .offer {
+          color: green;
+          font-weight: 500;
+          font-size: 14px;
+        }
+        .add-btn {
+          background-color: orange;
+          color: white;
+          border: none;
+          padding: 8px 12px;
+          border-radius: 5px;
+          margin-top: 10px;
+          transition: 0.3s;
+        }
+        .add-btn:hover {
+          background-color: darkorange;
+        }
+        .buy-btn{
+          background-color: rgb(219, 102, 34);
+          color: white;
+          border: none;
+          padding: 8px 12px;
+          border-radius: 5px;
+          margin-top: 10px;
+          transition: 0.3s;
+          text-decoration: none;
+        }
+        .buy-btn:hover {
+          background-color: rgb(245, 99, 15);;
+        }
+        @media (max-width: 768px) {
+          .book-card {
+            min-width: 13rem;
+          }
+        }
+        .modal-content {
+          border-radius: 15px;
+        }
+        .modal-body img {
+          width: 100%;
+          border-radius: 10px;
+        }
+        .modal-title {
+          color: #ff6b6b;
+          font-weight: 700;
+        }
+        .category-title{
+            background-color: #c9eeeb;
+            color: #292f36;
+            margin-top: 80px;
+            margin-bottom: 10px;
+            text-align: center;
+            padding: 5px;
+            border-radius: 8px;
+        }
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            font-family: 'Times New Roman', serif;
+        }
+        #loginModal .modal-header,
+        #signupModal .modal-header {           
+            color: white;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            border-bottom: none !important;
+        }
+        #loginModal .modal-title,
+        #signupModal .modal-title {
+            color: #ff6b6b;
+            text-align: center;
+            font-weight: 700;
+            
+        }
+        #loginModal .btn-close,
+        #signupModal .btn-close{
+            filter: invert(1);
+            opacity: 1;
+        }
+
+        .modal-body input.form-control {
+            border: 1px solid #292f36;
+            padding: 12px;
+            border-radius: 6px;
+        }
+        .modal-body input.form-control:focus {
+            border-color: #ff6b6b;
+            box-shadow: 0 0 5px rgba(255,107,107,0.5);
+        }
+        .modal-body .btn-primary {
+            background-color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+            font-weight: 600;
+            padding: 10px 20px;
+        }
+        .modal-body .btn-primary:hover {
+            background-color: white;
+            color: #ff6b6b;
+        }
+        .modal-body a {
+            color: #4ecdc4;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .modal-body a:hover {
+            color: #ff6b6b;
+        }
+        #signupModal .modal-body .row .form-control {
+            border-radius: 6px;
+        }
+        .modal-dialog {
+            max-width: 500px;
+        }
+        #signupModal .modal-dialog {
+            max-width: 700px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <a class="navbar-brand" href="#">
+                <img src="Images/book_logo_color.png" alt="Logo" width="50" height="44"
+                    class="d-inline-block align-text-center">
+                Book<span>Nest</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html#contact">Contact</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="products.html#poetry">Poetry</a></li>
+                            <li><a class="dropdown-item" href="products.html#Personal-Finance">Personal Finance</a></li>
+                            <li><a class="dropdown-item" href="products.html#fantasy">Fantasy</a></li>
+                            <li><a class="dropdown-item" href="products.html#self-help">Self Help</a></li>
+                            <li><a class="dropdown-item" href="products.html#science">Science</a></li>
+                            <li><a class="dropdown-item" href="products.html#history">History</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="cart position-relative me-3">
+                <ul class="navbar-nav mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item">
+                        <a href="" id="navLoginBtn" class="nav-btn login-btn">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="" id="navSignupBtn" class="nav-btn signup-btn">Signup</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link position-relative">
+                            <i class="fas fa-shopping-bag"></i><span class="cart-count">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item d-none" id="navUserBadge">
+                      <span class="nav-link">
+                        <a href="" id="logoutBtn" style="color: #ff6b6b; text-decoration: none;">Logout</a>
+                      </span>
+                    </li>
+                </ul>               
+            </div>
+        </div>
+    </nav>
+
+    <!-- login modal -->
+    <div class="modal fade" id="loginModal" tabindex="1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Login</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="loginForm" novalidate>
+              <div class="mb-3">
+                <label for="loginUsername" class="form-label">Username</label>
+                <input type="text" id="loginUsername" class="form-control" required>
+                <div class="invalid-feedback">Please enter your username</div>
+              </div>
+              <div class="mb-3">
+                <label for="loginPassword" class="form-label">Password</label>
+                <input type="password" id="loginPassword" class="form-control" required>
+                <div class="invalid-feedback">Please enter your password</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <div><button class="btn btn-primary" type="submit">Login</button></div>
+                <div class="small">Don't have an account? <a href="" id="openSignupFromLogin">Sign up</a></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- signup modal -->
+     <div class="modal fade" id="signupModal" tabindex="1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Create Account</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="signupForm" novalidate>
+              <div class="row g-2">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Name</label>
+                  <input type="text" id="suName" class="form-control" required>
+                  <div class="invalid-feedback">Enter Name</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Username</label>
+                  <input type="text" id="suUsername" class="form-control" required>
+                  <div class="invalid-feedback">Enter Username</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Phone</label>
+                  <input type="tel" id="suPhone" class="form-control" required>
+                  <div class="invalid-feedback">Enter 10-digit phone number</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Email</label>
+                  <input type="email" id="suEmail" class="form-control" required>
+                  <div class="invalid-feedback">Enter valid Email</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Place</label>
+                  <input type="text" id="suPlace" class="form-control" required>
+                  <div class="invalid-feedback">Enter Place</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Password</label>
+                  <input type="password" id="suPassword" class="form-control" required>
+                  <div class="invalid-feedback">Password required (min 6 chars) </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Confirm Password</label>
+                  <input type="password" id="suConfirmPassword" class="form-control" required>
+                  <div class="invalid-feedback">Password must match</div>
+                </div>
+              </div>              
+              <div class="d-flex justify-content-between align-items-center">
+                <div><button class="btn btn-primary" type="submit">Create account</button></div>
+                <div class="small">Already have an account? <a href="" id="openLoginFromSignup">Login</a></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="container" id="poetry">       
+        <h2 class="category-title">📜 POETRY</h2>
+
+        <div class="row row-cols-1 row-cols-md-4 mb-4  g-3 mt-3">
+           <div class="col">
+                <div class="card book-card"
+                    data-title="Devotions"
+                    data-author="Mary Oliver"
+                    data-oldprice="₹699"
+                    data-newprice="₹499"
+                    data-offer="28% OFF"
+                    data-description="Devotions” by Mary Oliver is a luminous collection of her most cherished poems, celebrating nature, love, and the quiet moments of everyday life. It captures Oliver’s deep reflections on the world and the human spirit."
+                    data-image="Images/Devotions by Mary Oliver.jpg">
+                    <img src="Images/Devotions by Mary Oliver.jpg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Devotions</h5>
+                        <p class="card-text text-muted">by Mary Oliver</p>
+                        <div class="price">
+                            <span class="old-price">₹699</span>
+                            <span class="new-price">₹499</span>
+                        </div>
+                        <p class="offer">28% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>  
+           
+           <div class="col">
+                <div class="card book-card"
+                    data-title="Milk and Honey"
+                    data-author="Rupi Kaur"
+                    data-oldprice="₹599"
+                    data-newprice="₹425"
+                    data-offer="29% OFF"
+                    data-description="Milk and Honey by Rupi Kaur is a collection of poetry and prose about survival, love, loss, and healing. It captures raw emotions and celebrates the strength found in femininity and self-discovery"
+                    data-image="Images/Milk and Honey by Rupi Kaur.jpeg">
+                    <img src="Images/Milk and Honey by Rupi Kaur.jpeg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Milk and Honey</h5>
+                        <p class="card-text text-muted">by Rupi Kaur</p>
+                        <div class="price">
+                            <span class="old-price">₹599</span>
+                            <span class="new-price">₹425</span>
+                        </div>
+                        <p class="offer">29% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>  
+           
+           <div class="col">
+                <div class="card book-card"
+                    data-title="Twenty Love Poems and a Song of Despair"
+                    data-author="Pablo Neruda"
+                    data-oldprice="₹214"
+                    data-newprice="₹150"
+                    data-offer="30% OFF"
+                    data-description="Twenty Love Poems and a Song of Despair is a passionate and emotional collection exploring love, longing, and heartbreak. Through vivid imagery and lyrical language, Pablo Neruda captures the intensity of desire and the pain of separation."
+                    data-image="https://m.media-amazon.com/images/I/81X8OiBWs0L._SY425_.jpg">
+                    <img src="https://m.media-amazon.com/images/I/81X8OiBWs0L._SY425_.jpg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Twenty Love Poems</h5>
+                        <p class="card-text text-muted">by Pablo Neruda</p>
+                        <div class="price">
+                            <span class="old-price">₹214</span>
+                            <span class="new-price">₹150</span>
+                        </div>
+                        <p class="offer">30% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>  
+
+           <div class="col">
+                <div class="card book-card"
+                    data-title="Ariel"
+                    data-author="Sylvia Plath"
+                    data-oldprice="₹973"
+                    data-newprice="₹228"
+                    data-offer="76% OFF"
+                    data-description="Ariel is a powerful collection of Sylvia Plath’s final poems, known for their intense emotion, vivid imagery, and raw honesty. It captures her bold poetic voice and remains one of the most influential works in modern poetry."
+                    data-image="https://m.media-amazon.com/images/I/71yQXSpr6sL._SY425_.jpg">
+                    <img src="https://m.media-amazon.com/images/I/71yQXSpr6sL._SY425_.jpg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Ariel</h5>
+                        <p class="card-text text-muted">by Sylvia Plath</p>
+                        <div class="price">
+                            <span class="old-price">₹973</span>
+                            <span class="new-price">₹228</span>
+                        </div>
+                        <p class="offer">76% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>  
+
+           <div class="col">
+                <div class="card book-card"
+                    data-title="Citizen"
+                    data-author="Claudia Rankine"
+                    data-oldprice="₹471"
+                    data-newprice="₹265"
+                    data-offer="44% OFF"
+                    data-description=" Citizen is a powerful blend of poetry, essays, and images that explores everyday racism in modern America. Claudia Rankine captures real experiences, emotions, and tensions, giving voice to the struggles and resilience of Black individuals in contemporary society."
+                    data-image="https://m.media-amazon.com/images/I/41l7YM-O5ML._SY445_SX342_QL70_FMwebp_.jpg">
+                    <img src="https://m.media-amazon.com/images/I/41l7YM-O5ML._SY445_SX342_QL70_FMwebp_.jpg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Citizen</h5>
+                        <p class="card-text text-muted">by Claudia Rankine</p>
+                        <div class="price">
+                            <span class="old-price">₹471</span>
+                            <span class="new-price">₹265</span>
+                        </div>
+                        <p class="offer">44% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>  
+
+           <div class="col">
+                <div class="card book-card"
+                    data-title="The Essential Rumi"
+                    data-author=" Jalal Al-Din Rumi"
+                    data-oldprice="₹709"
+                    data-newprice="₹349"
+                    data-offer="51% OFF"
+                    data-description="This revised and expanded edition of The Essential Rumi includes a new introduction by Coleman Barks and more than 80 never-before-published poems.
+Through his lyrical translations, Coleman Barks has been instrumental in bringing this exquisite literature to a remarkably wide range of readers, making the ecstatic, spiritual poetry of thirteenth-century Sufi Mystic Rumi more popular than ever.
+The Essential Rumi continues to be the bestselling of all Rumi books, and the definitive selection of his beautiful, mystical poetry."
+                    data-image="https://m.media-amazon.com/images/I/91uKCtq1P2L._SY425_.jpg">
+                    <img src="https://m.media-amazon.com/images/I/91uKCtq1P2L._SY425_.jpg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">The Essential Rumi</h5>
+                        <p class="card-text text-muted">by  Jalal Al-Din Rumi</p>
+                        <div class="price">
+                            <span class="old-price">₹709</span>
+                            <span class="new-price">₹349</span>
+                        </div>
+                        <p class="offer">51% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>  
+
+           <div class="col">
+                <div class="card book-card"
+                    data-title="Before The World Wakes"
+                    data-author="NGK"
+                    data-oldprice="₹699"
+                    data-newprice="₹499"
+                    data-offer="28% OFF"
+                    data-description="If you’ve been searching for words to lift you, hold you, and quietly remind you that you’re not alone — this is the book you’ve been waiting for.
+Before The World Wakes is a moving collection of modern, heartfelt poetry by Amazon bestselling author NGK. These poems speak to life as it really is — messy, beautiful, fragile, and endlessly surprising. Within these pages, you’ll find verses about hope, resilience, love, loss, courage, and the small moments that, one day, you’ll realise were the big ones."
+                    data-image="https://m.media-amazon.com/images/I/81Hkt77lhJL._SY425_.jpg">
+                    <img src="https://m.media-amazon.com/images/I/81Hkt77lhJL._SY425_.jpg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Before The World Wakes</h5>
+                        <p class="card-text text-muted">by NGK</p>
+                        <div class="price">
+                            <span class="old-price">₹699</span>
+                            <span class="new-price">₹499</span>
+                        </div>
+                        <p class="offer">28% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>  
+           
+           
+
+
+        </div>
+    </div>
+
+    <div class="container" id="Personal-Finance">       
+        <h2 class="category-title">💰 PERSONAL FINANCE</h2>
+
+        <div class="row row-cols-1 row-cols-md-4  g-3 mt-3">
+           <div class="col">
+                <div class="card book-card"
+                    data-title="I Will Teach You to Be Rich"
+                    data-author="Ramit Sethi"
+                    data-oldprice="₹499"
+                    data-newprice="₹300"
+                    data-offer="40% OFF"
+                    data-description="A practical, no-nonsense guide to personal finance, this book teaches you how to manage money smartly — from saving and investing to spending guilt-free — to build lasting wealth and live a rich life."
+                    data-image="Images/I Will Teach You to Be Rich by Ramit Sethi.jpg">
+                    <img src="Images/I Will Teach You to Be Rich by Ramit Sethi.jpg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">I Will Teach You to Be Rich</h5>
+                        <p class="card-text text-muted">by Ramit Sethi</p>
+                        <div class="price">
+                            <span class="old-price">₹499</span>
+                            <span class="new-price">₹300</span>
+                        </div>
+                        <p class="offer">40% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>     
+           <div class="col">
+                <div class="card book-card"
+                    data-title="The Total Money Makeover"
+                    data-author="Dave Ramsey"
+                    data-oldprice="₹499"
+                    data-newprice="₹300"
+                    data-offer="40% OFF"
+                    data-description=" The Total Money Makeover teaches you how to take control of your finances through practical steps like budgeting, saving, and paying off debt. Dave Ramsey’s plan helps you build long-term financial stability and achieve financial freedom."
+                    data-image="https://m.media-amazon.com/images/I/81tb2OlBU9L._SY342_.jpg">
+                    <img src="https://m.media-amazon.com/images/I/81tb2OlBU9L._SY342_.jpg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">The Total Money Makeover</h5>
+                        <p class="card-text text-muted">by Dave Ramsey</p>
+                        <div class="price">
+                            <span class="old-price">₹499</span>
+                            <span class="new-price">₹300</span>
+                        </div>
+                        <p class="offer">40% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>     
+           <div class="col">
+                <div class="card book-card"
+                    data-title="Think and Grow Rich"
+                    data-author="Napoleon Hill"
+                    data-oldprice="₹366"
+                    data-newprice="₹166"
+                    data-offer="54.64% OFF"
+                    data-description="Rich Dad Poor Dad teaches the difference between working for money and making money work for you. Through lessons from two father figures, the book explains financial independence, investing, and building wealth with a practical mindset."
+                    data-image="https://m.media-amazon.com/images/I/81l6yypiTvL._SX342_.jpg">
+                    <img src="https://m.media-amazon.com/images/I/81l6yypiTvL._SX342_.jpg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Think and Grow Rich</h5>
+                        <p class="card-text text-muted">by Napoleon Hill</p>
+                        <div class="price">
+                            <span class="old-price">₹366</span>
+                            <span class="new-price">₹166</span>
+                        </div>
+                        <p class="offer">54.64% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>     
+           <div class="col">
+                <div class="card book-card"
+                    data-title="The Psychology of Money"
+                    data-author="Morgan Housel"
+                    data-oldprice="₹999"
+                    data-newprice="₹134"
+                    data-offer="86% OFF"
+                    data-description="A practical, no-nonsense guide to personal finance, this book teaches you how to manage money smartly — from saving and investing to spending guilt-free — to build lasting wealth and live a rich life."
+                    data-image="https://m.media-amazon.com/images/I/81tRylsl8+L._SX342_.jpg">
+                    <img src="https://m.media-amazon.com/images/I/81tRylsl8+L._SX342_.jpg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">The Psychology of Money</h5>
+                        <p class="card-text text-muted">by Morgan Housel</p>
+                        <div class="price">
+                            <span class="old-price">₹999</span>
+                            <span class="new-price">₹134</span>
+                        </div>
+                        <p class="offer">86% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>     
+           <div class="col">
+                <div class="card book-card"
+                    data-title="Get Good with Money"
+                    data-author="Tiffany Aliche"
+                    data-oldprice="₹549"
+                    data-newprice="₹300"
+                    data-offer="45.36% OFF"
+                    data-description="Get Good with Money is a practical guide that teaches you how to manage your finances confidently. Tiffany Aliche breaks down budgeting, saving, debt, and investing into easy steps that help you build lasting financial stability."
+                    data-image="https://m.media-amazon.com/images/I/81Cg7FWaqPL._SX342_.jpg">
+                    <img src="https://m.media-amazon.com/images/I/81Cg7FWaqPL._SX342_.jpg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Get Good with Money</h5>
+                        <p class="card-text text-muted">by Tiffany Aliche</p>
+                        <div class="price">
+                            <span class="old-price">₹549</span>
+                            <span class="new-price">₹300</span>
+                        </div>
+                        <p class="offer">45.36% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>               
+        </div>
+    </div>
+
+    <div class="container" id="fantasy">       
+        <h2 class="category-title">🐉 FANTASY</h2>
+
+        <div class="row row-cols-1 row-cols-md-4  g-3 mt-3">
+           <div class="col">
+                <div class="card book-card"
+                    data-title="The Name of the Wind"
+                    data-author="Patrick Rothfuss"
+                    data-oldprice="₹699"
+                    data-newprice="₹420"
+                    data-offer="10% OFF"
+                    data-description="The Name of the Wind follows Kvothe, a gifted young man who grows into one of the most legendary figures in his world. It’s a beautifully written fantasy tale of magic, adventure, and self-discovery."
+                    data-image="https://rukminim2.flixcart.com/image/612/612/xif0q/book/c/u/l/the-name-of-the-wind-original-imagkgppxrfkg2rp.jpeg?q=70">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/book/c/u/l/the-name-of-the-wind-original-imagkgppxrfkg2rp.jpeg?q=70"
+                        class="card-img-top book-img" alt="Book 2">
+                    <div class="card-body">
+                        <h5 class="card-title">The Name of the Wind</h5>
+                        <p class="card-text text-muted">by Patrick Rothfuss</p>
+                        <div class="price">
+                            <span class="old-price">₹699</span>
+                            <span class="new-price">₹420</span>
+                        </div>
+                        <p class="offer">10% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>             
+           </div>   
+           <div class="col">
+                <div class="card book-card"
+                    data-title="Fourth Wing "
+                    data-author="Yarros Rebecca"
+                    data-oldprice="₹1999"
+                    data-newprice="₹241"
+                    data-offer="87% OFF"
+                    data-description="Fourth Wing follows Violet Sorrengail, a fragile but determined young woman forced to join a deadly dragon-rider academy. Filled with danger, romance, and fierce battles, it’s a fast-paced fantasy about survival, power, and forbidden love."
+                    data-image="https://rukminim2.flixcart.com/image/612/612/xif0q/book/i/0/w/fourth-wing-original-imahyz7ghcpzrf2v.jpeg?q=70">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/book/i/0/w/fourth-wing-original-imahyz7ghcpzrf2v.jpeg?q=70"
+                        class="card-img-top book-img" alt="Book 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Fourth Wing </h5>
+                        <p class="card-text text-muted">by Yarros Rebecca</p>
+                        <div class="price">
+                            <span class="old-price">₹1999</span>
+                            <span class="new-price">₹241</span>
+                        </div>
+                        <p class="offer">87% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>   
+           <div class="col">
+                <div class="card book-card"
+                    data-title="A Life in the Day of Me"
+                    data-author="Aashish Rego"
+                    data-oldprice="₹199"
+                    data-newprice="₹162"
+                    data-offer="18% OFF"
+                    data-description="A Life in the Day of Me offers a lighthearted and relatable look at everyday moments, capturing the small joys, struggles, and thoughts that shape a person’s daily life. It’s a warm and humorous reflection on the little things that make us who we are."
+                    data-image="https://rukminim2.flixcart.com/image/612/612/xif0q/book/f/n/y/a-life-in-the-day-of-me-original-imahh9upwgmggw9n.jpeg?q=70">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/book/f/n/y/a-life-in-the-day-of-me-original-imahh9upwgmggw9n.jpeg?q=70"
+                        class="card-img-top book-img" alt="Book 2">
+                    <div class="card-body">
+                        <h5 class="card-title">A Life in the Day of Me</h5>
+                        <p class="card-text text-muted">by Aashish Rego</p>
+                        <div class="price">
+                            <span class="old-price">₹199</span>
+                            <span class="new-price">₹162</span>
+                        </div>
+                        <p class="offer">18% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>                
+        </div>
+    </div>
+    
+
+    <div class="container" id="self-help">       
+        <h2 class="category-title">🧠 SELF HELP</h2>
+
+        <div class="row row-cols-1 row-cols-md-4  g-3 mt-3">
+           <div class="col">
+                <div class="card book-card"
+                    data-title="How to Win Friends and Influence People"
+                    data-author="Dale Carnegie"
+                    data-oldprice="₹225"
+                    data-newprice="₹84"
+                    data-offer="63% OFF"
+                    data-description="A timeless guide to effective communication and relationship-building, Dale Carnegie’s classic teaches practical principles for winning people’s trust, handling conflicts gracefully, and inspiring others through genuine kindness and respect."
+                    data-image="Images/How to Win Friends and Influence People by Dale Carnegie.jpg">
+                    <img src="Images/How to Win Friends and Influence People by Dale Carnegie.jpg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">How to Win Friends and Influence People</h5>
+                        <p class="card-text text-muted">by Dale Carnegie</p>
+                        <div class="price">
+                            <span class="old-price">₹225</span>
+                            <span class="new-price">₹84</span>
+                        </div>
+                        <p class="offer">63% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>   
+           <div class="col">
+                <div class="card book-card"
+                    data-title="Man’s Search for Meaning by Viktor Frankl"
+                    data-author="Viktor Frankl"
+                    data-oldprice="₹399"
+                    data-newprice="₹277"
+                    data-offer="31% OFF"
+                    data-description="“Man’s Search for Meaning” by Viktor E. Frankl is a profound memoir and psychological exploration of life in Nazi concentration camps. Frankl reveals how finding purpose and meaning, even in suffering, gives life its deepest strength."
+                    data-image="Images/Man’s Search for Meaning by Viktor Frankl.jpg">
+                    <img src="Images/Man’s Search for Meaning by Viktor Frankl.jpg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Man’s Search for Meaning by Viktor Frankl</h5>
+                        <p class="card-text text-muted">by Viktor Frankl</p>
+                        <div class="price">
+                            <span class="old-price">₹399</span>
+                            <span class="new-price">₹277</span>
+                        </div>
+                        <p class="offer">31% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>   
+           <div class="col">
+                <div class="card book-card"
+                    data-title="How to Stop Worrying and Start Living"
+                    data-author="Dale Carnegie"
+                    data-oldprice="₹599"
+                    data-newprice="₹150"
+                    data-offer="74% OFF"
+                    data-description="How to Stop Worrying and Start Living offers practical techniques to overcome stress, break negative thought patterns, and build a more peaceful, confident life. Dale Carnegie shares real examples and timeless advice to help you focus on what truly matters."
+                    data-image="https://rukminim2.flixcart.com/image/612/612/xif0q/book/c/r/d/how-to-stop-worrying-and-start-living-original-imaggqx6nh4wd2j6.jpeg?q=70">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/book/c/r/d/how-to-stop-worrying-and-start-living-original-imaggqx6nh4wd2j6.jpeg?q=70" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">How to Stop Worrying and Start Living</h5>
+                        <p class="card-text text-muted">by Dale Carnegie</p>
+                        <div class="price">
+                            <span class="old-price">₹599</span>
+                            <span class="new-price">₹150</span>
+                        </div>
+                        <p class="offer">74% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>   
+           <div class="col">
+                <div class="card book-card"
+                    data-title="The 7 Habits of Highly Effective People"
+                    data-author="Stephen R. Covey"
+                    data-oldprice="₹899"
+                    data-newprice="₹186"
+                    data-offer="79% OFF"
+                    data-description="The 7 Habits of Highly Effective People teaches powerful principles for personal and professional success. Stephen Covey shows how building good habits, focusing on what truly matters, and working proactively can transform your life and relationships."
+                    data-image="https://rukminim2.flixcart.com/image/612/612/xif0q/regionalbooks/o/n/a/the-7-habits-of-highly-effective-people-original-imahdktwwrxcgngg.jpeg?q=70">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/regionalbooks/o/n/a/the-7-habits-of-highly-effective-people-original-imahdktwwrxcgngg.jpeg?q=70" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">The 7 Habits of Highly Effective People</h5>
+                        <p class="card-text text-muted">by Stephen R. Covey</p>
+                        <div class="price">
+                            <span class="old-price">₹899</span>
+                            <span class="new-price">₹186</span>
+                        </div>
+                        <p class="offer">79% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>   
+           
+        </div>
+    </div>
+
+    <div class="container" id="science">       
+        <h2 class="category-title">🔬 SCIENCE</h2>
+
+        <div class="row row-cols-1 row-cols-md-4  g-3 mt-3">
+           <div class="col">
+                <div class="card book-card"
+                    data-title="A Brief History of Time"
+                    data-author="Stephen Hawking"
+                    data-oldprice="₹499"
+                    data-newprice="₹362"
+                    data-offer="27% OFF"
+                    data-description="A Brief History of Time explores the mysteries of the universe — from the Big Bang to black holes — in a way that’s both fascinating and understandable. Stephen Hawking takes readers on a journey through space and time, explaining how the cosmos began, how it works, and what might happen in the future."
+                    data-image="Images/A Brief History of Time by Stephen Hawking.jpg">
+                    <img src="Images/A Brief History of Time by Stephen Hawking.jpg" 
+                        class="card-img-top book-img" alt="Book 1">
+                    <div class="card-body">
+                        <h5 class="card-title">A Brief History of Time</h5>
+                        <p class="card-text text-muted">by Stephen Hawking</p>
+                        <div class="price">
+                            <span class="old-price">₹499</span>
+                            <span class="new-price">₹362</span>
+                        </div>
+                        <p class="offer">27% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>  
+           <div class="col">
+                <div class="card book-card"
+                    data-title="The Selfish Gene"
+                    data-author="Richard Dawkins"
+                    data-oldprice="₹475"
+                    data-newprice="₹295"
+                    data-offer="37% OFF"
+                    data-description="The Selfish Gene explains evolution from a gene-centered view, showing how genes shape behavior, competition, and survival. Richard Dawkins reveals how natural selection works at the genetic level to drive life on Earth."
+                    data-image="https://rukminim2.flixcart.com/image/612/612/xif0q/book/q/d/z/the-selfish-gene-original-imahf5hbb23ycqht.jpeg?q=70">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/book/q/d/z/the-selfish-gene-original-imahf5hbb23ycqht.jpeg?q=70" 
+                        class="card-img-top book-img" alt="Book 1">
+                    <div class="card-body">
+                        <h5 class="card-title">A Brief History of Time</h5>
+                        <p class="card-text text-muted">by Richard Dawkins</p>
+                        <div class="price">
+                            <span class="old-price">₹475</span>
+                            <span class="new-price">₹295</span>
+                        </div>
+                        <p class="offer">37% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>  
+           <div class="col">
+                <div class="card book-card"
+                    data-title="The Hidden Reality"
+                    data-author="Brian Green"
+                    data-oldprice="₹650"
+                    data-newprice="₹149"
+                    data-offer="77% OFF"
+                    data-description="The Hidden Reality explores the mind-bending idea that our universe may be just one of many. Brian Greene explains different multiverse theories in a clear and engaging way, helping readers understand some of the most fascinating concepts in modern physics."
+                    data-image="https://rukminim2.flixcart.com/image/612/612/kufuikw0/book/n/k/7/the-hidden-reality-original-imag7jkbmmnuhgcb.jpeg?q=70">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/kufuikw0/book/n/k/7/the-hidden-reality-original-imag7jkbmmnuhgcb.jpeg?q=70" 
+                        class="card-img-top book-img" alt="Book 1">
+                    <div class="card-body">
+                        <h5 class="card-title">The Hidden Reality</h5>
+                        <p class="card-text text-muted">by Brian Green</p>
+                        <div class="price">
+                            <span class="old-price">₹650</span>
+                            <span class="new-price">₹149</span>
+                        </div>
+                        <p class="offer">77% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>  
+           <div class="col">
+                <div class="card book-card"
+                    data-title="Cosmos"
+                    data-author="Carl Sagan"
+                    data-oldprice="₹699"
+                    data-newprice="₹499"
+                    data-offer="28% OFF"
+                    data-description="“Cosmos” by Carl Sagan is a groundbreaking exploration of the universe, blending science, philosophy, and wonder. Sagan takes readers on a journey through space and time — from the origins of life and galaxies to humanity’s quest for knowledge — inspiring curiosity about our place in the cosmos."
+                    data-image="Images/Cosmos by Carl Sagan.jpg">
+                    <img src="Images/Cosmos by Carl Sagan.jpg" 
+                        class="card-img-top book-img" alt="Book 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Cosmos</h5>
+                        <p class="card-text text-muted">by Carl Sagan</p>
+                        <div class="price">
+                            <span class="old-price">₹699</span>
+                            <span class="new-price">₹499</span>
+                        </div>
+                        <p class="offer">28% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>   
+        </div>
+    </div>
+
+    <div class="container" id="history">       
+        <h2 class="category-title">🏛️ HISTORY</h2>
+
+        <div class="row row-cols-1 row-cols-md-4 mb-5  g-3 mt-3">
+           <div class="col">
+                <div class="card book-card"
+                    data-title="A Woman of No Importance"
+                    data-author="Sonia Purnell"
+                    data-oldprice="₹599"
+                    data-newprice="₹420"
+                    data-offer="25% OFF"
+                    data-description="A Woman of No Importance by Sonia Purnell is a gripping true story about Virginia Hall, an American woman who became one of the most successful spies of World War II. Despite being dismissed because of her gender and a prosthetic leg, she worked for the British and later the American intelligence services, organizing resistance networks and sabotaging Nazi operations in France."
+                    data-image="Images/A Woman of No Importance by Sonia Purnell.jpg">
+                    <img src="Images/A Woman of No Importance by Sonia Purnell.jpg"
+                        class="card-img-top book-img" alt="Book 2">
+                    <div class="card-body">
+                        <h5 class="card-title">A Woman of No Importance</h5>
+                        <p class="card-text text-muted">by Sonia Purnell</p>
+                        <div class="price">
+                            <span class="old-price">₹599</span>
+                            <span class="new-price">₹420</span>
+                        </div>
+                        <p class="offer">25% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>      
+           <div class="col">
+                <div class="card book-card"
+                    data-title="Dreams in a Time of War"
+                    data-author=" Ngugi wa Thiong'o"
+                    data-oldprice="₹1602"
+                    data-newprice="₹1488"
+                    data-offer="07% OFF"
+                    data-description="Dreams in a Time of War is a moving memoir in which Ngũgĩ wa Thiong’o reflects on his childhood in Kenya during a period of colonial conflict. Through personal stories of family, hardship, and hope, he shows how education and imagination shaped his early life."
+                    data-image="https://m.media-amazon.com/images/I/61vTapJTtRL._SY407_.jpg">
+                    <img src="https://m.media-amazon.com/images/I/61vTapJTtRL._SY425_.jpg"
+                        class="card-img-top book-img" alt="Book 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Dreams in a Time of War</h5>
+                        <p class="card-text text-muted">by  Ngugi wa Thiong'o</p>
+                        <div class="price">
+                            <span class="old-price">₹1602</span>
+                            <span class="new-price">₹1488</span>
+                        </div>
+                        <p class="offer">25% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div> 
+           <div class="col">
+                <div class="card book-card"
+                    data-title="Guns, Germs, and Steel"
+                    data-author="Jared Diamond"
+                    data-oldprice="₹699"
+                    data-newprice="₹492"
+                    data-offer="30% OFF"
+                    data-description="Guns, Germs, and Steel explains how geography, environment, and resources shaped the rise of human civilizations. Jared Diamond explores why some societies advanced faster than others and how power, technology, and disease influenced world history."
+                    data-image="https://m.media-amazon.com/images/I/81RdveuYXWL._AC_UY218_.jpg">
+                    <img src="https://m.media-amazon.com/images/I/81RdveuYXWL._AC_UY218_.jpg"
+                        class="card-img-top book-img" alt="Book 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Guns, Germs, and Steel</h5>
+                        <p class="card-text text-muted">by Jared Diamond</p>
+                        <div class="price">
+                            <span class="old-price">₹699</span>
+                            <span class="new-price">₹492</span>
+                        </div>
+                        <p class="offer">30% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div>          
+           <div class="col">
+                <div class="card book-card"
+                    data-title="The Wright Brothers"
+                    data-author="David McCullough"
+                    data-oldprice="₹799"
+                    data-newprice="₹632"
+                    data-offer="20% OFF"
+                    data-description="The Wright Brothers tells the inspiring true story of Wilbur and Orville Wright, the determined brothers who invented and flew the world’s first powered airplane. David McCullough reveals their courage, hard work, and the journey that changed the history of flight forever."
+                    data-image="https://rukminim2.flixcart.com/image/612/612/ki6bgcw0-0/book/l/x/k/the-wright-brothers-original-imafyf3hh7qggfv9.jpeg?q=70">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/ki6bgcw0-0/book/l/x/k/the-wright-brothers-original-imafyf3hh7qggfv9.jpeg?q=70"
+                        class="card-img-top book-img" alt="Book 2">
+                    <div class="card-body">
+                        <h5 class="card-title">The Wright Brothers</h5>
+                        <p class="card-text text-muted">by David McCullough</p>
+                        <div class="price">
+                            <span class="old-price">₹799</span>
+                            <span class="new-price">₹632</span>
+                        </div>
+                        <p class="offer">20% OFF</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>                
+           </div> 
+        </div>
+    </div>
+
+    <div class="modal fade" id="bookModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-body">
+            <div class="row g-4">
+              <div class="col-md-5">
+                <img id="modalImage" src="" alt="Book" class="img-fluid rounded">
+              </div>
+              <div class="col-md-7">
+                <h4 id="modalTitle" class="modal-title mb-2"></h4>
+                <p id="modalAuthor" class="text-muted mb-2"></p>
+                <div class="price">
+                  <span id="modalOldPrice" class="old-price"></span>
+                  <span id="modalNewPrice" class="new-price"></span>
+                  <span id="modalOffer" class="offer"></span>
+                </div>
+                <p id="modalDescription" class="mt-3"></p>
+                <div class="mt-4 d-flex gap-3">
+                  <button class="add-btn">Add to Cart</button>
+                  <a type="button" class="buy-btn" href="checkout.html">Buy Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BookNest</h3>
+                    <p>BookNest is your trusted online destination for books across every genre. From timeless classics
+                        to the latest releases, we bring the world of stories and knowledge to your fingertips.
+                        Discover, shop, and enjoy reading with BookNest.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="home.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="home.html#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="home.html#contact"><i class="fas fa-chevron-right"></i> Contact </a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Categories </a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 BookNest Store, Book City</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +91 9876543210 </a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> booknest@gmail.com</a></li>                        
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BookNest. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+// 📘 Dynamic Modal Update
+    document.querySelectorAll('.book-img').forEach(img => {
+        img.addEventListener('click', function() {
+            const card = this.closest('.book-card');
+            document.getElementById('modalTitle').textContent = card.dataset.title;
+            document.getElementById('modalAuthor').textContent = `by ${card.dataset.author}`;
+            document.getElementById('modalOldPrice').textContent = card.dataset.oldprice;
+            document.getElementById('modalNewPrice').textContent = card.dataset.newprice;
+            document.getElementById('modalOffer').textContent = card.dataset.offer;
+            document.getElementById('modalDescription').textContent = card.dataset.description;
+            document.getElementById('modalImage').src = card.dataset.image;
+
+            // Open modal
+            const modal = new bootstrap.Modal(document.getElementById('bookModal'));
+            modal.show();
+        });
+    });
+
+</script>
+<script src="cart.js"></script>
+<script src="auth.js"></script>
+</body>
+
+</html>

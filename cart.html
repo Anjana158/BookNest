@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | BookNest</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+
+    <style>
+        body{
+            overflow-x: hidden;
+            font-family:'Times New Roman', Times, serif;
+        }
+        .navbar{
+          position: sticky;
+          top: 0;           
+          z-index: 1000;
+        }
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff6b6b;
+            text-decoration: none;
+        }
+
+        .navbar-brand:hover {
+            color: #ff6b6b;
+        }
+
+        .navbar-brand span {
+            color: #4ecdc4;
+        }
+
+        .nav-item {
+            margin: 0 15px;
+            font-weight: 700;
+        }
+
+        .nav-item li {
+            text-decoration: none;
+            color: #292f36;
+            transition: color 0.3s;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: #292f36;
+            padding: 8px 15px;
+            display: block;
+            transition: color 0.3s ease;
+            font-size: large;
+        }
+
+        .nav-item a:hover {
+            color: #ff6b6b;
+            ;
+        }
+
+        .dropdown-item:hover {
+            background-color: #4ecdc4;
+            color: #fff;
+        }
+
+        .dropdown-menu .dropdown-item:hover,
+        .dropdown-menu .dropdown-item:focus,
+        .dropdown-menu .dropdown-item.active {
+            background-color: #4ecdc4;
+            color: #fff;
+            font-weight: 700;
+        }
+        .nav-item .nav-btn{
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;   
+            font-size: 15px;
+            text-decoration: none;
+            margin-right: 10px;
+            transition: 0.3s;
+            display: inline-block;         
+        }
+        .login-btn, .signup-btn{
+            background-color: #4ecdc4;
+            border: 2px solid #4ecdc4;            
+        }
+        .signup-btn:hover, .login-btn:hover{
+            background-color: white;
+            color: #4ecdc4;
+            border: 2px solid #4ecdc4;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        footer {
+            background-color:#292f36;
+            color: white;
+            padding: 80px 0 20px;
+            position: relative;
+            margin-top: auto;
+        }
+        .footer-content{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-column h3{
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #4ecdc4; 
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .footer-column p{
+            margin-bottom: 20px;
+            color: white;
+        }
+        .footer-column ul{
+            list-style: none;
+        }
+        .footer-column ul li{
+            margin-bottom: 10px;
+        }
+        .footer-column ul li a{
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .footer-column ul li a i {
+            margin-right: 10px;
+            color: #ff6b6b;
+            font-size: 14px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #ff6b6b;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 50%;
+        }        
+        .social-links a:hover {
+            background-color: #ff6b6b;
+        }        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* cart styles */
+        .cart-page{
+            padding: 40px 0;
+        }
+        .cart-header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .cart-title h1{
+            font-weight: 700;
+            color:#292f36;
+            margin-bottom:10px;
+        }
+        .cart-title p{
+            color: #777;
+        }
+        .cart-container{
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+        @media(max-width:992px){
+            .cart-container{
+                grid-template-columns:1fr;
+            }
+        }
+        .cart-items{
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(20, 0, 0, 0.5);
+        }
+        .cart-item{
+            display: grid;
+            grid-template-columns: 100px 1fr 150px;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+            align-items: center;
+        }
+        .cart-items:last-child{
+            border-bottom: none;
+        }
+        .cart-item-img{
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .cart-item-img img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .cart-item-details h3{
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #292f36;
+        }
+        .cart-item-details p{
+            color:#777;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        .cart-item-actions{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .remove-item{
+            color: #ff6b6b;
+            font-size: 0.8rem;
+        }
+        .remove-item:hover{
+            color: red;
+        }
+        .cart-item-price{
+            text-align: right;
+        }
+        .current-price{
+            font-weight: 700;
+            color: #ff6b6b;
+            font-size: 1.1rem;
+        }
+        
+        .quantity-control{
+            display: flex;
+            align-items: center;
+            border: 1px solid #e0e0e0;
+            width: fit-content;
+        }
+        .quantity-btn{
+            background: none;
+            border:none;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            counter-reset: #292f36;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+        .quantity-btn:hover {
+            background-color: #e0e0e0;
+            text-decoration: none;
+        }
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            border-left: 1px solid #e0e0e0;
+            border-right: 1px solid #e0e0e0;
+            padding: 5px;
+            font-size: 0.9rem;
+        }
+        .cart-summary {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(20, 0, 0, 0.5);
+            /* align-self: flex-start; */
+            position: sticky;
+            top: 100px;
+        }
+        
+        .summary-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #292f36;
+        }
+        
+        .summary-details {
+            margin-bottom: 25px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .summary-row:last-child {
+            margin-bottom: 0;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .summary-label {
+            color: #777;
+        }
+        
+        .summary-value {
+            font-weight: 500;
+        }
+        
+        .total-row .summary-label {
+            font-weight: 600;
+            color: #292f36;
+        }
+        
+        .total-row .summary-value {
+            font-weight: 700;
+            color:#ff6b6b;
+            font-size: 1.2rem;
+        }
+        
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color:#ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .checkout-btn:hover {
+            background-color:#4ecdc4;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }      
+
+        /* Empty Cart */
+        .empty-cart {
+            text-align: center;
+            padding: 60px 0;
+        }
+        
+        .empty-cart-icon {
+            font-size: 5rem;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+        }
+        
+        .empty-cart h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #292f36;
+        }
+        
+        .empty-cart p {
+            color: #777;
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            font-family: 'Times New Roman', serif;
+        }
+        #loginModal .modal-header,
+        #signupModal .modal-header {           
+            color: white;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            border-bottom: none !important;
+        }
+        #loginModal .modal-title,
+        #signupModal .modal-title {
+            color: #ff6b6b;
+            text-align: center;
+            font-weight: 700;
+            
+        }
+        #loginModal .btn-close,
+        #signupModal .btn-close{
+            filter: invert(1);
+            opacity: 1;
+        }
+
+        .modal-body input.form-control {
+            border: 1px solid #292f36;
+            padding: 12px;
+            border-radius: 6px;
+        }
+        .modal-body input.form-control:focus {
+            border-color: #ff6b6b;
+            box-shadow: 0 0 5px rgba(255,107,107,0.5);
+        }
+        .modal-body .btn-primary {
+            background-color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+            font-weight: 600;
+            padding: 10px 20px;
+        }
+        .modal-body .btn-primary:hover {
+            background-color: white;
+            color: #ff6b6b;
+        }
+        .modal-body a {
+            color: #4ecdc4;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .modal-body a:hover {
+            color: #ff6b6b;
+        }
+        #signupModal .modal-body .row .form-control {
+            border-radius: 6px;
+        }
+        .modal-dialog {
+            max-width: 500px;
+        }
+        #signupModal .modal-dialog {
+            max-width: 700px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <a class="navbar-brand" href="#">
+                <img src="Images/book_logo_color.png" alt="Logo" width="50" height="44"
+                    class="d-inline-block align-text-center">
+                Book<span>Nest</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html#contact">Contact</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="products.html#poetry">Poetry</a></li>
+                            <li><a class="dropdown-item" href="products.html#Personal-Finance">Personal Finance</a></li>
+                            <li><a class="dropdown-item" href="products.html#fantasy">Fantasy</a></li>
+                            <li><a class="dropdown-item" href="products.html#self-help">Self Help</a></li>
+                            <li><a class="dropdown-item" href="products.html#science">Science</a></li>
+                            <li><a class="dropdown-item" href="products.html#history">History</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="cart position-relative me-3">
+                <ul class="navbar-nav mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item">
+                        <a href="" id="navLoginBtn" class="nav-btn login-btn">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="" id="navSignupBtn" class="nav-btn signup-btn">Signup</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link position-relative">
+                            <i class="fas fa-shopping-bag"></i><span class="cart-count">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item d-none" id="navUserBadge">
+                      <span class="nav-link">
+                        <a href="" id="logoutBtn" style="color: #ff6b6b; text-decoration: none;">Logout</a>
+                      </span>
+                    </li>
+                </ul>               
+            </div>
+        </div>
+    </nav>
+
+    <!-- login modal -->
+    <div class="modal fade" id="loginModal" tabindex="1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Login</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="loginForm" novalidate>
+              <div class="mb-3">
+                <label for="loginUsername" class="form-label">Username</label>
+                <input type="text" id="loginUsername" class="form-control" required>
+                <div class="invalid-feedback">Please enter your username</div>
+              </div>
+              <div class="mb-3">
+                <label for="loginPassword" class="form-label">Password</label>
+                <input type="password" id="loginPassword" class="form-control" required>
+                <div class="invalid-feedback">Please enter your password</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <div><button class="btn btn-primary" type="submit">Login</button></div>
+                <div class="small">Don't have an account? <a href="" id="openSignupFromLogin">Sign up</a></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- signup modal -->
+     <div class="modal fade" id="signupModal" tabindex="1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Create Account</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="signupForm" novalidate>
+              <div class="row g-2">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Name</label>
+                  <input type="text" id="suName" class="form-control" required>
+                  <div class="invalid-feedback">Enter Name</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Username</label>
+                  <input type="text" id="suUsername" class="form-control" required>
+                  <div class="invalid-feedback">Enter Username</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Phone</label>
+                  <input type="tel" id="suPhone" class="form-control" required>
+                  <div class="invalid-feedback">Enter 10-digit phone number</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Email</label>
+                  <input type="email" id="suEmail" class="form-control" required>
+                  <div class="invalid-feedback">Enter valid Email</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Place</label>
+                  <input type="text" id="suPlace" class="form-control" required>
+                  <div class="invalid-feedback">Enter Place</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Password</label>
+                  <input type="password" id="suPassword" class="form-control" required>
+                  <div class="invalid-feedback">Password required (min 6 chars) </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Confirm Password</label>
+                  <input type="password" id="suConfirmPassword" class="form-control" required>
+                  <div class="invalid-feedback">Password must match</div>
+                </div>
+              </div>              
+              <div class="d-flex justify-content-between align-items-center">
+                <div><button class="btn btn-primary" type="submit">Create account</button></div>
+                <div class="small">Already have an account? <a href="" id="openLoginFromSignup">Login</a></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-page">
+        <div class="container">
+            <div class="cart-header">
+                <div class="cart-title">
+                    <h1>Shopping Cart</h1>
+                </div>
+            </div>
+
+            <div class="cart-container">
+                <div class="cart-items" id="cartItemsContainer">
+                    <div class="cart-item">
+                        <div class="cart-item-img">
+                            <img src="" alt="product image">
+                        </div>
+                        <div class="cart-item-details">
+                            <h3></h3>
+                            <p></p>
+
+                            <div class="cart-item-actions">
+                                <div class="quantity-control">
+                                    <button type="button" class="quantity-btn minus">-</button>
+                                    <input type="text" class="quantity-input" value="1" readonly>
+                                    <button type="button" class="quantity-btn plus">+</button>
+                                </div>
+                                <p class="remove-item"><i class="fas fa-trash-alt"></i> Remove</p>
+                            </div>                        
+                        </div>
+                        <div class="cart-item-price">
+                            <span class="current-price">₹ </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-summary">
+                    <h3 class="summary-title">Order Summary</h3>
+
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span class="summary-label">Subtotal</span>
+                            <span class="summary-value">₹ </span>
+                        </div>
+                        <div class="summary-row total-row">
+                            <span class="summary-label">Total</span>
+                            <span class="summary-value">₹ </span>
+                        </div>
+                    </div>
+
+                    <a href="checkout.html" class="checkout-btn">Proceed to checkout</a>
+                </div>
+            </div>
+            <div class="empty-cart">
+                <div class="empty-cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h2>Your cart is empty</h2>
+                <p>Looks like you haven't added any items to cart yet. Start shopping </p>
+            </div>
+            
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BookNest</h3>
+                    <p>BookNest is your trusted online destination for books across every genre. From timeless classics
+                        to the latest releases, we bring the world of stories and knowledge to your fingertips.
+                        Discover, shop, and enjoy reading with BookNest.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="home.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="home.html#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="home.html#contact"><i class="fas fa-chevron-right"></i> Contact </a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Categories </a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 BookNest Store, Book City</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +91 9876543210 </a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> booknest@gmail.com</a></li>                        
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BookNest. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="cart.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>
+
+
+
