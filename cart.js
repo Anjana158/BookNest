@@ -359,7 +359,7 @@
       clearCart();
       clearBuyNow();
       // redirect to home after placing order
-      window.location.href = "home.html";
+      window.location.href = "index.html";
     });
   }
 
